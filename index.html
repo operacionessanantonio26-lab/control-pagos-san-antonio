@@ -305,6 +305,7 @@
               <option value="CONSTRUCTHOR-8695">Bancolombia · CONSTRUCTHOR (cta 8695)</option>
               <option value="CONSTRUCTHOR-OTROS">Otro banco CONSTRUCTHOR</option>
               <option value="HABITAD-CAJA">Caja Social · HABI+TAD</option>
+              <option value="FIDUCIA-SAN-ANTONIO">Fiducia San Antonio</option>
             </select>
           </div>
           <div class="field"><label>Seleccionadas (suma calculada)</label><div class="mono" id="gpResumen" style="padding-top:6px;">0 registros · $0</div></div>
@@ -415,6 +416,7 @@
           <option value="CONSTRUCTHOR-8695">Bancolombia · CONSTRUCTHOR (cta 8695)</option>
           <option value="CONSTRUCTHOR-OTROS">Otro banco CONSTRUCTHOR</option>
           <option value="HABITAD-CAJA">Caja Social · HABI+TAD</option>
+              <option value="FIDUCIA-SAN-ANTONIO">Fiducia San Antonio</option>
         </select>
       </div>
       <div class="reco">
@@ -479,6 +481,7 @@
               <option value="CONSTRUCTHOR-8695">Bancolombia · CONSTRUCTHOR (cta 8695)</option>
               <option value="CONSTRUCTHOR-OTROS">Otro banco CONSTRUCTHOR</option>
               <option value="HABITAD-CAJA">Caja Social · HABI+TAD</option>
+              <option value="FIDUCIA-SAN-ANTONIO">Fiducia San Antonio</option>
             </select>
           </div>
           <div class="checkfield">
@@ -599,7 +602,7 @@ let periodoActual = 'todos';
 let conceptoFiltroNomina = 'todos';
 function onConceptoNominaChange(){ conceptoFiltroNomina = document.getElementById('nominaConceptoFiltro').value; renderNomina(); }
 // OJO: estos textos deben ser EXACTAMENTE iguales a las opciones de Selección única creadas en Airtable
-const BANCOS = {'CONSTRUCTHOR-8695':'Bancolombia CONSTRUCTHOR (cta 8695)', 'CONSTRUCTHOR-OTROS':'Otro banco CONSTRUCTHOR', 'HABITAD-CAJA':'Caja Social HABI+TAD'};
+const BANCOS = {'CONSTRUCTHOR-8695':'Bancolombia CONSTRUCTHOR (cta 8695)', 'CONSTRUCTHOR-OTROS':'Otro banco CONSTRUCTHOR', 'HABITAD-CAJA':'Caja Social HABI+TAD', 'FIDUCIA-SAN-ANTONIO':'Fiducia San Antonio'};
 function bancoLabel(k){ return k ? (BANCOS[k]||k) : '—'; }
 function bancoKeyFromLabel(label){ if(!label) return null; for(const k in BANCOS){ if(BANCOS[k]===label) return k; } return null; }
 
@@ -616,7 +619,8 @@ const TASAS_RETENCION_INGRESOS = { rteFuente: 0.02, rteIca: 0.006, rteGarantia: 
 let bancos = {
   'CONSTRUCTHOR-8695': { saldoInicial: 0, movimientos: [] },
   'CONSTRUCTHOR-OTROS': { saldoInicial: 0, movimientos: [] },
-  'HABITAD-CAJA': { saldoInicial: 0, movimientos: [] }
+  'HABITAD-CAJA': { saldoInicial: 0, movimientos: [] },
+  'FIDUCIA-SAN-ANTONIO': { saldoInicial: 0, movimientos: [] }
 };
 
 // ---- helpers de fecha ----
@@ -817,7 +821,8 @@ async function cargarTodo(){
   bancos = {
     'CONSTRUCTHOR-8695': { saldoInicial: saldosIniciales['CONSTRUCTHOR-8695']||0, movimientos: [] },
     'CONSTRUCTHOR-OTROS': { saldoInicial: saldosIniciales['CONSTRUCTHOR-OTROS']||0, movimientos: [] },
-    'HABITAD-CAJA': { saldoInicial: saldosIniciales['HABITAD-CAJA']||0, movimientos: [] }
+    'HABITAD-CAJA': { saldoInicial: saldosIniciales['HABITAD-CAJA']||0, movimientos: [] },
+    'FIDUCIA-SAN-ANTONIO': { saldoInicial: saldosIniciales['FIDUCIA-SAN-ANTONIO']||0, movimientos: [] }
   };
   bcoRecs.forEach(r=>{
     const key = bancoKeyFromLabel(r.fields.Cuenta);
@@ -885,6 +890,7 @@ function renderNomina(){
           <option value="CONSTRUCTHOR-8695">Bancolombia 8695</option>
           <option value="CONSTRUCTHOR-OTROS">Otro banco CONSTRUCTHOR</option>
           <option value="HABITAD-CAJA">Caja Social HABI+TAD</option>
+          <option value="FIDUCIA-SAN-ANTONIO">Fiducia San Antonio</option>
         </select>
         <button class="action" onclick="marcarNomina(${i})">Marcar pagada</button>
         <button class="action ghost" onclick="trasladarSiguientePeriodo(${i})" title="No se pagó en su período de causación — la mueve al período siguiente como cuenta por pagar (CxP), sin marcarla como pagada">→ CxP sig. mes</button>
@@ -1037,6 +1043,7 @@ function renderFacturas(){
           <option value="CONSTRUCTHOR-8695">Bancolombia 8695</option>
           <option value="CONSTRUCTHOR-OTROS">Otro banco CONSTRUCTHOR</option>
           <option value="HABITAD-CAJA">Caja Social HABI+TAD</option>
+          <option value="FIDUCIA-SAN-ANTONIO">Fiducia San Antonio</option>
         </select>
         <button class="action" onclick="marcarFacturaPagada(${i})">Marcar pagada</button>
       </div>`;
@@ -1199,6 +1206,7 @@ function renderIngresos(){
           <option value="CONSTRUCTHOR-8695">Bancolombia 8695</option>
           <option value="CONSTRUCTHOR-OTROS">Otro banco CONSTRUCTHOR</option>
           <option value="HABITAD-CAJA">Caja Social HABI+TAD</option>
+          <option value="FIDUCIA-SAN-ANTONIO">Fiducia San Antonio</option>
         </select>
         <input type="number" class="mini" id="ingVrRecibido_${i}" placeholder="${row.netoPagado}" title="Valor real recibido (si difiere del neto calculado)">
         <button class="action" onclick="marcarIngresoRecibido(${i})">Marcar recibido</button>
